@@ -13,7 +13,7 @@ import plotly.express as px
 
 # Connect to our deployed Neon DB
 # load_dotenv()
-NEON_DATABASE_URL_POOLED = os.getenv["NEON_DATABASE_URL_POOLED"]
+NEON_DATABASE_URL_POOLED = os.getenv("NEON_DATABASE_URL_POOLED")
 NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace(
     "postgresql://", "postgresql+psycopg://"
 )
