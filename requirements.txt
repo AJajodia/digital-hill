@@ -10,3 +10,4 @@ dash-bootstrap-components
 sqlalchemy
 psycopg[binary]
 python-dotenv
+gunicorn

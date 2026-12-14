@@ -1,6 +1,8 @@
 import pandas as pd
 import xml.etree.ElementTree as ET
 from tqdm import tqdm
+import numpy as np
+from sklearn.decomposition import PCA
 
 # do members processing
 members = pd.read_csv("data/raw/HS119_members.csv")
@@ -36,6 +38,7 @@ def parse_xml(path):
         "type": grab_text(bill_tree, "type"),
         "number": grab_text(bill_tree, "number"),
         "introducedDate": grab_text(bill_tree, "introducedDate"),
+        "sponsor": sponsor,
         "title": grab_text(bill_tree, "title"),
         "committee": committee
     }
@@ -61,3 +64,13 @@ for file in tqdm(list(folder.iterdir())):
     
 pd.DataFrame(bills).to_csv("data/processed/bills.csv", index=False)
 pd.DataFrame(cosponsors).to_csv("data/processed/cosponsors.csv", index=False)
+
+# do bios processing
+
+bios = pd.read_csv("data/processed/bios.csv")
+bio_embeddings = PCA(n_components=2).fit_transform(np.load('data/raw/bio_embeddings.npy'))
+
+bios["embedding_1"] = bio_embeddings[:, 0]
+bios["embedding_2"] = bio_embeddings[:, 1]
+
+bios.to_csv("data/processed/bios.csv", index=False)

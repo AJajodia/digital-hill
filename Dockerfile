@@ -8,4 +8,6 @@ RUN pip install -r requirements.txt
 
 WORKDIR /digital-hill
 
+EXPOSE 8050
+
 CMD ["python", "app.py"]
