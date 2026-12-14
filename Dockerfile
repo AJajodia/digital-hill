@@ -8,4 +8,4 @@ RUN pip install -r requirements.txt
 
 WORKDIR /digital-hill
 
-CMD ["sleep", "infinity"]
+CMD ["python", "app.py"]
