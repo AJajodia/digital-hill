@@ -1,2 +1,4 @@
 .env
-data/raw/bill_xml/*.xml
+.vscode
+data/raw/
+data/processed/

@@ -1,0 +1,9 @@
+Name: Anu Jajodia
+Project title: Digital Hill - Understanding Congressional Cosponsorship
+ 
+Dashboard (Render): https://digital-hill.onrender.com/
+Repository (GitHub):
+Database documentation: https://dbdiagram.io/d/6b2018aa33771ee63bce4898
+ 
+Gen AI statement is located:
+  genai_statement.md

@@ -2,7 +2,9 @@ import pandas as pd
 import xml.etree.ElementTree as ET
 from tqdm import tqdm
 import numpy as np
-from sklearn.decomposition import PCA
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # do members processing
 members = pd.read_csv("data/raw/HS119_members.csv")
@@ -65,7 +67,57 @@ for file in tqdm(list(folder.iterdir())):
 pd.DataFrame(bills).to_csv("data/processed/bills.csv", index=False)
 pd.DataFrame(cosponsors).to_csv("data/processed/cosponsors.csv", index=False)
 
+# get bios
+import requests
+
+members = pd.read_csv("data/processed/members.csv")
+
+# thank god Neeltje helped me with this
+URL = "https://app-pub-pri-elastic.azurewebsites.net/search"
+HEADERS = {"Content-Type": "application/json", "Accept": "application/json", "Origin": "https://bioguide.congress.gov"}
+
+def get_bio(bioguide_id):
+    payload = {
+        "index": "bioguideprofiles",
+        "matches": [{"fields": ["usCongressBioId"], "query": bioguide_id}],
+        "applicationName": "bioguide.house.gov",
+    }
+
+    r = requests.post(URL, json=payload, headers=HEADERS)
+    
+    bio = r.json()["filteredHits"][0]['profileText']
+    
+    return bio
+    
+ids = members["bioguide_id"].dropna().unique()
+bios = [get_bio(id) for id in ids]
+
+pd.DataFrame({"bioguide_id": ids, "bio": bios}).to_csv("data/processed/bios.csv", index=False)
+
 # do bios processing
+from sklearn.decomposition import PCA
+from google import genai
+import time
+
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+
+def embed(s):
+    result = client.models.embed_content(
+            model="gemini-embedding-2",
+            contents=s
+    )
+    return np.array(result.embeddings[0].values)
+
+bios = pd.read_csv("data/processed/bios.csv")
+
+vectors = []
+
+for bio in tqdm(bios["bio"]):
+    vectors.append(embed(bio))
+    time.sleep(1.0)
+
+np.save('data/raw/bio_embeddings.npy', np.array(vectors))
 
 bios = pd.read_csv("data/processed/bios.csv")
 bio_embeddings = PCA(n_components=2).fit_transform(np.load('data/raw/bio_embeddings.npy'))
