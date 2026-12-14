@@ -7,13 +7,13 @@ import pandas as pd
 import psycopg
 from dash import Dash, dcc, html, dash_table
 from dash.dependencies import Input, Output
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 import plotly.express as px
 
 # Connect to our deployed Neon DB
-load_dotenv()
-NEON_DATABASE_URL_POOLED = os.environ["NEON_DATABASE_URL_POOLED"]
+# load_dotenv()
+NEON_DATABASE_URL_POOLED = os.getenv["NEON_DATABASE_URL_POOLED"]
 NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace(
     "postgresql://", "postgresql+psycopg://"
 )
