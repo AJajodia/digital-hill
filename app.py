@@ -211,6 +211,9 @@ app.layout = html.Div(
                     label="Explore the Cosponsor Network",
                     children=[
                         html.Div(
+                            children="Click the dropdown to select the node coloring. Click a node to see which member they are."
+                            ),
+                        html.Div(
                             dcc.Dropdown(
                                 id="color-by",
                                 value="party",
@@ -235,6 +238,9 @@ app.layout = html.Div(
                 dcc.Tab(
                     label="Collaboration Summary",
                     children=[
+                        html.Div(
+                            children="The plot shows the number of times someone from the opposite party cosponsored a bill of the member by the number of bills they sponsored."
+                        ),
                         html.Div(
                             [
                                 html.Div(
@@ -274,6 +280,9 @@ app.layout = html.Div(
                 dcc.Tab(
                     label="Individual Lookup",
                     children=[
+                        html.Div(
+                            children="Search for a member and choose them to view their top cosponsors and last three bills."
+                        ),
                         dcc.Dropdown(
                             id="member-select",
                             value="W000817",
@@ -299,6 +308,9 @@ app.layout = html.Div(
                 dcc.Tab(
                     label="Latent Cooperation",
                     children=[
+                        html.Div(
+                                children="Choose the axes of the plot with the dropdowns. Click a point to see the biography."
+                            ),
                         html.Div(
                             [
                                 html.Div([html.Label("X axis"),
