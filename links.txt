@@ -2,8 +2,8 @@ Name: Anu Jajodia
 Project title: Digital Hill - Understanding Congressional Cosponsorship
  
 Dashboard (Render): https://digital-hill.onrender.com/
-Repository (GitHub):
-Database documentation: https://dbdiagram.io/d/6b2018aa33771ee63bce4898
+Repository (GitHub): https://github.com/AJajodia/digital-hill
+Database documentation: https://dbdiagram.io/d/6b2018aa33771ee63bce4898 and https://github.com/AJajodia/digital-hill/tree/main/docs (honestly this part confused me as to what you were looking for)
  
-Gen AI statement is located:
-  genai_statement.md
+Gen AI statement is located at:
+  https://github.com/AJajodia/digital-hill/blob/main/genai_statement.md
