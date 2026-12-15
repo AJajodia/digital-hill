@@ -211,7 +211,7 @@ app.layout = html.Div(
                     label="Explore the Cosponsor Network",
                     children=[
                         html.Div(
-                            children="Click the dropdown to select the node coloring. Click a node to see which member they are.",
+                            children="Click the dropdown to select the node coloring. Click a node to see which member they are. Click to drag. Edges of count < 10 dropped.",
                             style={'paddingBottom': '25px'}
                             ),
                         html.Div(
