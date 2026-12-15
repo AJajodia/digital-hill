@@ -211,7 +211,8 @@ app.layout = html.Div(
                     label="Explore the Cosponsor Network",
                     children=[
                         html.Div(
-                            children="Click the dropdown to select the node coloring. Click a node to see which member they are."
+                            children="Click the dropdown to select the node coloring. Click a node to see which member they are.",
+                            style={'paddingBottom': '25px'}
                             ),
                         html.Div(
                             dcc.Dropdown(
@@ -239,7 +240,8 @@ app.layout = html.Div(
                     label="Collaboration Summary",
                     children=[
                         html.Div(
-                            children="The plot shows the number of times someone from the opposite party cosponsored a bill of the member by the number of bills they sponsored."
+                            children="The plot shows the number of times someone from the opposite party cosponsored a bill of the member by the number of bills they sponsored.",
+                            style={'paddingBottom': '25px'}
                         ),
                         html.Div(
                             [
@@ -281,7 +283,8 @@ app.layout = html.Div(
                     label="Individual Lookup",
                     children=[
                         html.Div(
-                            children="Search for a member and choose them to view their top cosponsors and last three bills."
+                            children="Search for a member and choose them to view their top cosponsors and last three bills.",
+                            style={'paddingBottom': '25px'}
                         ),
                         dcc.Dropdown(
                             id="member-select",
@@ -309,7 +312,8 @@ app.layout = html.Div(
                     label="Latent Cooperation",
                     children=[
                         html.Div(
-                                children="Choose the axes of the plot with the dropdowns. Click a point to see the biography."
+                                children="Choose the axes of the plot with the dropdowns. Click a point to see the biography.",
+                                style={'paddingBottom': '25px'}
                             ),
                         html.Div(
                             [
